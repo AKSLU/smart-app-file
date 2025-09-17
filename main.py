@@ -31,7 +31,7 @@ def open_folder():
 def load_folder(path):
     global current_path
     if not os.path.isdir(path):
-        messagebox.showerror("Ошибка", "Это не папка")
+        messagebox.showerror("error", "Это не папка")
         return
     current_path = path
     path_label.config(text=current_path)
@@ -40,7 +40,7 @@ def load_folder(path):
     try:
         items = os.listdir(current_path)
     except PermissionError:
-        messagebox.showerror("Ошибка", "Нет доступа к папке")
+        messagebox.showerror("error", "Нет доступа к папке")
         return
 
     folders = [f for f in items if os.path.isdir(os.path.join(current_path, f))]
@@ -85,7 +85,7 @@ def on_double_click(event):
             else:
                 subprocess.call(('xdg-open', full_path))
         except Exception as e:
-            messagebox.showerror("Ошибка", f"Не удалось открыть файл:\n{e}")
+            messagebox.showerror("error", f"Не удалось открыть файл:\n{e}")
 
 btn_open = Button(root, text="Открыть папку", command=open_folder)
 btn_open.pack(pady=5)
@@ -95,3 +95,4 @@ listbox.bind("<Double-1>", on_double_click)
 load_folder(current_path)
 
 root.mainloop()
+
