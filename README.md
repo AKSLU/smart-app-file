@@ -1,4 +1,4 @@
-# 🗂 Smart File Explorer — Tkinter
+# Smart File Explorer — Tkinter
 
 **Smart File Explorer** — простой файловый менеджер на Python с графическим интерфейсом **Tkinter**, позволяющий просматривать папки, открывать файлы и перемещаться по файловой системе.
 
